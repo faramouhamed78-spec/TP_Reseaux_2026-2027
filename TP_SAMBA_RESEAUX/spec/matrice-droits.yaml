@@ -1,0 +1,37 @@
+domaine: glsi.lan
+reseau_hote_uniquement: 192.168.56.0/24
+
+groupes:
+  - glsi
+  - direction
+
+utilisateurs:
+  - nom: bouki
+    groupes: [glsi]
+  - nom: toto
+    groupes: [glsi]
+  - nom: dg
+    groupes: [glsi, direction]
+
+partages:
+  projets:
+    chemin: /srv/samba/projets
+    chiffrement_requis: false
+    acces_invite: false
+    droits:
+      glsi: ecriture
+      direction: lecture
+
+  direction:
+    chemin: /srv/samba/direction
+    chiffrement_requis: true
+    acces_invite: false
+    droits:
+      direction: ecriture
+      glsi: aucun
+
+  homes:
+    chemin: /srv/samba/homes
+    chiffrement_requis: false
+    acces_invite: false
+    par_utilisateur: ecriture
