@@ -1,0 +1,16 @@
+# Secrets et clés
+*.pem
+*.key
+id_*
+!*.pub
+*credential*
+*secret*
+.env
+
+# Fichiers temporaires et éditeurs
+*.bak
+*.tmp
+*.swp
+__pycache__/
+.DS_Store
+Thumbs.db
